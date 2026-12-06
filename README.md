@@ -1,78 +1,61 @@
-# Alexander Bradshaw — Personal Website
+# Alexander J. Bradshaw: personal and lab website
 
-Personal and professional website for Dr. Alexander Bradshaw, mycologist and evolutionary biologist. Built as a single-page static site.
-
-**Live site:** _to be configured (see Deployment below)_
+Static site for Dr. Alexander J. Bradshaw, mycologist and evolutionary biologist (Clark University and The Ohio State University). Plain HTML, CSS and JavaScript: no build step, no dependencies beyond Google Fonts.
 
 ## Structure
 
 ```
-.
-├── index.html              # The entire site — HTML, CSS, and JS in one file
-├── images/
-│   └── research-interests.png
-├── README.md
-├── LICENSE
-└── .gitignore
+index.html          all page content, one section per <!-- ===== NAME ===== --> banner
+css/style.css       design tokens at the top (:root), then layout
+js/site.js          spore-print generator, mobile menu, publication filter
+images/             photos and favicon
+.nojekyll           tells GitHub Pages to serve files as-is
 ```
 
-This site is intentionally a single HTML file with no build step and no dependencies beyond Google Fonts (loaded from the CDN). Editing is as simple as opening `index.html` in any editor.
-
-## Local preview
-
-Just open `index.html` in your browser — that's it.
-
-Or, if you prefer a local dev server (useful for testing on a phone on your local network):
+## Preview locally
 
 ```bash
-# Python 3 (comes pre-installed on macOS and most Linux)
 python3 -m http.server 8000
-# then open http://localhost:8000
+# open http://localhost:8000
 ```
 
-## Deployment
+## Publish with GitHub Pages
 
-This site is a pure static site, so it works on any static host. Three easy options:
+1. Merge this branch into `main`.
+2. In the repo, open **Settings → Pages**.
+3. Under *Build and deployment*, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
+4. After a minute the site is live at `https://myco-bradshaw.github.io/lab_website/`.
 
-### Option A — GitHub Pages (free, simplest)
+### Moving mycobradshaw.com over
 
-1. Push this repo to GitHub (instructions below).
-2. On GitHub, go to the repo's **Settings → Pages**.
-3. Under "Build and deployment", set **Source** to _Deploy from a branch_.
-4. Set **Branch** to `main` and folder to `/ (root)`. Click Save.
-5. Wait ~1 minute. Your site will be live at `https://<your-username>.github.io/<repo-name>/`.
-6. (Optional) To use a custom domain like `mycobradshaw.com`, add your domain under **Custom domain** in the same Pages settings, then update your DNS records at your domain registrar.
+1. In **Settings → Pages → Custom domain**, enter `www.mycobradshaw.com` and save (GitHub adds a `CNAME` file).
+2. At your domain registrar, point `www` to `myco-bradshaw.github.io` with a CNAME record, and add the four GitHub Pages A records for the apex domain (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`).
+3. Once the certificate is issued, tick **Enforce HTTPS**.
+4. Disconnect the domain from Google Sites.
 
-### Option B — Netlify (free, drag-and-drop)
-
-1. Go to [app.netlify.com](https://app.netlify.com/drop).
-2. Drag the whole folder onto the page.
-3. Done. Netlify gives you a URL immediately.
-
-### Option C — Cloudflare Pages (free, git-integrated)
-
-1. Push to GitHub.
-2. At [pages.cloudflare.com](https://pages.cloudflare.com), connect your GitHub repo.
-3. Leave build settings empty (no build step needed). Deploy.
+Check GitHub's current Pages documentation before changing DNS; the IPs above are the ones GitHub published as of 2026.
 
 ## Editing content
 
-All content is inside `index.html`. The file is organized into clearly labeled sections:
+| To change | Edit |
+|---|---|
+| Name, statement, positions | `HERO` section of `index.html` |
+| Bio and portrait | `ABOUT` section |
+| Research programs | `RESEARCH` section, one `<article class="program">` each |
+| Papers | `PUBLICATIONS`: copy an `<li>`; add `class="first"` for first-author papers and update the counts at the top |
+| News and press | `NEWS` section; newest item first |
+| Colours and fonts | `:root` in `css/style.css` |
 
-- `<!-- ============ HERO ============ -->` — Name, tagline, hero image
-- `<!-- ============ ABOUT ============ -->` — Biography and skill icons
-- `<!-- ============ MANIFESTO ============ -->` — Pull-quote
-- `<!-- ============ PROJECTS ============ -->` — Psilocybe, Cyttaria, Lentinus
-- `<!-- ============ NEWS ============ -->` — Dispatches list
-- `<!-- ============ RESOURCES / USEFUL LINKS ============ -->` — Databases, labs, tools
-- `<!-- ============ CONTACT ============ -->` — Email, CV, social links
+## Photos
 
-Search the file for any of those banners to jump to that section.
+The photos in `images/` were cropped from the old research-interests graphic and are low resolution. Replace them with originals at the same file names (roughly 800 px on the long side is plenty):
 
-## Credits
+- `field-collecting.jpg`: portrait in About
+- `fungarium-sampling.jpg`, `psilocybe-in-grass.jpg`: Research gallery
 
-- Typography: [Fraunces](https://fonts.google.com/specimen/Fraunces), [Inter Tight](https://fonts.google.com/specimen/Inter+Tight), and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), all via Google Fonts.
-- Design & code: hand-crafted single-file static site.
+## Design notes
+
+The palette comes from *Psilocybe*: text is set in the purple-brown of its spore print and links use the blue of a bruised stipe. The hero image is a spore print drawn fresh in the browser on every visit. Type is Schibsted Grotesk for headings and Literata for reading text.
 
 ## License
 

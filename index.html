@@ -1,1484 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alexander Bradshaw — Mycologist & Evolutionary Biologist</title>
-<meta name="description" content="Dr. Alexander Bradshaw — postdoctoral researcher studying the systematics, genomics, and evolution of fungi at Clark University.">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander J. Bradshaw | Mycologist and evolutionary biologist</title>
+<meta name="description" content="Alexander J. Bradshaw studies how fungi diversify, using genomes, field collections and historical fungarium specimens. Postdoctoral researcher at Clark University and lecturer at The Ohio State University.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alexander J. Bradshaw, mycologist and evolutionary biologist">
+<meta property="og:description" content="Fungal phylogenomics, museomics, Psilocybe evolution and fungal natural products.">
+<meta property="og:image" content="images/field-collecting.jpg">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --parchment: #f4efe4;
-    --parchment-deep: #ebe3d1;
-    --ink: #1a1e16;
-    --ink-soft: #2a2f24;
-    --moss: #3d5a3a;
-    --moss-deep: #1f3320;
-    --spore: #c9b88a;
-    --rust: #a0501f;
-    --rust-deep: #6e3512;
-    --bone: #faf7ef;
-    --shadow: rgba(31, 51, 32, 0.12);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter Tight', -apple-system, sans-serif;
-    font-weight: 400;
-    background: var(--parchment);
-    color: var(--ink);
-    line-height: 1.55;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  /* Grain texture overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.35;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* ============ NAVIGATION ============ */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 50;
-    padding: 1.5rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--ink);
-    background: rgba(244, 239, 228, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(26, 30, 22, 0.06);
-  }
-
-  .nav-mark {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-style: italic;
-    font-size: 1.3rem;
-    letter-spacing: -0.01em;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    font-weight: 500;
-  }
-
-  .nav-links a {
-    position: relative;
-    transition: opacity 0.3s;
-  }
-
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: -6px;
-    width: 0;
-    height: 1px;
-    background: currentColor;
-    transition: width 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .nav-links a:hover::after { width: 100%; }
-
-  /* ============ HERO ============ */
-  .hero {
-    min-height: 100vh;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-    background: var(--parchment);
-    padding: 8rem 5rem 5rem;
-  }
-
-  /* Atmospheric background texture */
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(ellipse at 85% 20%, rgba(61, 90, 58, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 10% 90%, rgba(160, 80, 31, 0.07) 0%, transparent 45%);
-    pointer-events: none;
-  }
-
-  .hero-flourish-br {
-    position: absolute;
-    bottom: 3rem;
-    right: 5rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--moss);
-    opacity: 0.6;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    z-index: 3;
-  }
-
-  .hero-flourish-br::before {
-    content: '';
-    width: 50px;
-    height: 1px;
-    background: currentColor;
-  }
-
-  .hero-inner {
-    position: relative;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .hero-content {
-    position: relative;
-  }
-
-  .hero-image-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .hero-image-wrap img {
-    width: 100%;
-    max-width: 580px;
-    height: auto;
-    display: block;
-    opacity: 0;
-    animation: fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
-    filter: drop-shadow(0 25px 50px rgba(31, 51, 32, 0.15));
-  }
-
-  /* Decorative corner marks around the image */
-  .hero-image-wrap::before,
-  .hero-image-wrap::after {
-    content: '';
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--moss);
-    opacity: 0.4;
-  }
-
-  .hero-image-wrap::before {
-    top: 0;
-    left: 0;
-    border-right: none;
-    border-bottom: none;
-  }
-
-  .hero-image-wrap::after {
-    bottom: 0;
-    right: 0;
-    border-left: none;
-    border-top: none;
-  }
-
-  .hero-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--rust);
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.2s forwards;
-  }
-
-  .hero-eyebrow .dash {
-    width: 40px;
-    height: 1px;
-    background: currentColor;
-  }
-
-  h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-size: clamp(3rem, 6.5vw, 5.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-    margin-bottom: 2rem;
-  }
-
-  h1 .italic {
-    font-style: italic;
-    font-weight: 300;
-    color: var(--moss);
-  }
-
-  h1 span {
-    display: block;
-    opacity: 0;
-    animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  h1 span:nth-child(1) { animation-delay: 0.3s; }
-  h1 span:nth-child(2) { animation-delay: 0.5s; }
-  h1 span:nth-child(3) { animation-delay: 0.7s; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-tagline {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: 1.4rem;
-    color: var(--ink-soft);
-    max-width: 500px;
-    line-height: 1.5;
-    margin-bottom: 3rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.9s forwards;
-  }
-
-  .hero-meta {
-    display: flex;
-    gap: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid rgba(26, 30, 22, 0.15);
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    opacity: 0;
-    animation: fadeUp 1s ease 1.1s forwards;
-  }
-
-  .hero-meta strong {
-    display: block;
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1rem;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--ink);
-    margin-top: 0.3rem;
-  }
-
-  /* ============ SECTION FRAMING ============ */
-  section {
-    padding: 8rem 5rem;
-    position: relative;
-  }
-
-  .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--rust);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .section-label::before {
-    content: '§';
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 1.1rem;
-    font-weight: 400;
-  }
-
-  h2 {
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    margin-bottom: 3rem;
-  }
-
-  h2 .italic {
-    font-style: italic;
-    font-weight: 300;
-    color: var(--moss);
-  }
-
-  /* ============ ABOUT ============ */
-  .about {
-    background: var(--parchment);
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 5rem;
-    align-items: start;
-  }
-
-  .about-body {
-    font-size: 1.08rem;
-    line-height: 1.75;
-    color: var(--ink-soft);
-  }
-
-  .about-body p {
-    margin-bottom: 1.4rem;
-  }
-
-  .about-body p:first-of-type::first-letter {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: 4.5rem;
-    line-height: 0.85;
-    float: left;
-    padding: 0.3rem 0.7rem 0 0;
-    color: var(--moss);
-  }
-
-  .about-body em {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    color: var(--moss-deep);
-  }
-
-  .skills-sidebar {
-    position: sticky;
-    top: 5rem;
-    border-left: 1px solid rgba(26, 30, 22, 0.2);
-    padding-left: 2rem;
-  }
-
-  .skill-item {
-    padding: 1.2rem 0;
-    border-bottom: 1px solid rgba(26, 30, 22, 0.1);
-  }
-
-  .skill-item:last-child { border-bottom: none; }
-
-  .skill-icon {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 1.2rem;
-    color: var(--moss);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s;
-  }
-
-  .skill-item:hover .skill-icon {
-    transform: rotate(-4deg) scale(1.05);
-    color: var(--rust);
-  }
-
-  .skill-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    color: var(--rust);
-    margin-bottom: 0.4rem;
-  }
-
-  .skill-name {
-    font-family: 'Fraunces', serif;
-    font-size: 1.35rem;
-    font-weight: 400;
-    color: var(--ink);
-  }
-
-  .skill-name .italic {
-    font-style: italic;
-    font-weight: 300;
-  }
-
-  /* ============ PROJECTS ============ */
-  .projects {
-    background: var(--moss-deep);
-    color: var(--bone);
-  }
-
-  .projects h2 { color: var(--bone); }
-  .projects .section-label { color: var(--spore); }
-
-  .project-grid {
-    display: grid;
-    gap: 2rem;
-    margin-top: 4rem;
-  }
-
-  .project-card {
-    display: grid;
-    grid-template-columns: 120px 1fr 1fr;
-    gap: 3rem;
-    padding: 3rem 0;
-    border-top: 1px solid rgba(201, 184, 138, 0.2);
-    align-items: start;
-    transition: background 0.4s ease;
-    cursor: pointer;
-    position: relative;
-  }
-
-  .project-card:last-child {
-    border-bottom: 1px solid rgba(201, 184, 138, 0.2);
-  }
-
-  .project-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(201, 184, 138, 0.04), transparent);
-    opacity: 0;
-    transition: opacity 0.4s;
-    pointer-events: none;
-  }
-
-  .project-card:hover::before { opacity: 1; }
-
-  .project-card:hover .project-arrow {
-    transform: translateX(8px);
-    color: var(--spore);
-  }
-
-  .project-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    letter-spacing: 0.2em;
-    color: var(--spore);
-    opacity: 0.7;
-    padding-top: 0.5rem;
-  }
-
-  .project-header h3 {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 2.5rem;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.8rem;
-  }
-
-  .project-subtitle {
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--spore);
-    opacity: 0.8;
-    font-weight: 500;
-  }
-
-  .project-desc {
-    font-size: 1rem;
-    line-height: 1.7;
-    color: rgba(250, 247, 239, 0.8);
-    position: relative;
-    padding-right: 3rem;
-  }
-
-  .project-arrow {
-    position: absolute;
-    top: 3rem;
-    right: 0;
-    font-family: 'Fraunces', serif;
-    font-size: 1.8rem;
-    font-weight: 300;
-    color: rgba(250, 247, 239, 0.5);
-    transition: transform 0.4s ease, color 0.4s ease;
-  }
-
-  /* ============ FEATURED QUOTE / MANIFESTO ============ */
-  .manifesto {
-    background: var(--parchment-deep);
-    padding: 10rem 5rem;
-    text-align: center;
-    position: relative;
-  }
-
-  .manifesto::before,
-  .manifesto::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 1px;
-    background: var(--moss);
-    opacity: 0.4;
-  }
-
-  .manifesto::before { top: 4rem; }
-  .manifesto::after { bottom: 4rem; }
-
-  .manifesto-text {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .manifesto-text em {
-    font-style: italic;
-    color: var(--moss);
-  }
-
-  .manifesto-attribution {
-    margin-top: 2.5rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--rust);
-  }
-
-  /* ============ PUBLICATIONS / NEWS ============ */
-  .news {
-    background: var(--parchment);
-  }
-
-  .news-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 4rem;
-    flex-wrap: wrap;
-    gap: 2rem;
-  }
-
-  .news-header .lead {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: 1.2rem;
-    color: var(--ink-soft);
-    max-width: 400px;
-  }
-
-  .news-list {
-    list-style: none;
-  }
-
-  .news-item {
-    display: grid;
-    grid-template-columns: 160px 1fr auto;
-    gap: 3rem;
-    padding: 2rem 0;
-    border-top: 1px solid rgba(26, 30, 22, 0.15);
-    align-items: center;
-    transition: padding 0.4s ease;
-  }
-
-  .news-item:last-child { border-bottom: 1px solid rgba(26, 30, 22, 0.15); }
-
-  .news-item:hover { padding-left: 1rem; }
-
-  .news-date {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    color: var(--rust);
-    text-transform: uppercase;
-  }
-
-  .news-title {
-    font-family: 'Fraunces', serif;
-    font-size: 1.25rem;
-    font-weight: 400;
-    color: var(--ink);
-    line-height: 1.35;
-  }
-
-  .news-title em { font-style: italic; }
-
-  .news-arrow {
-    font-family: 'Fraunces', serif;
-    font-size: 1.3rem;
-    color: var(--moss);
-    transition: transform 0.3s;
-  }
-
-  .news-item:hover .news-arrow { transform: translateX(6px); }
-
-  /* ============ RESOURCES / USEFUL LINKS ============ */
-  .resources {
-    background: var(--parchment-deep);
-    position: relative;
-  }
-
-  .resources-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 5rem;
-    flex-wrap: wrap;
-    gap: 2rem;
-  }
-
-  .resources-header .lead {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: 1.15rem;
-    color: var(--ink-soft);
-    max-width: 420px;
-    line-height: 1.5;
-  }
-
-  .resources-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3rem 5rem;
-  }
-
-  .resource-category {
-    border-top: 1px solid rgba(26, 30, 22, 0.2);
-    padding-top: 2rem;
-  }
-
-  .resource-category-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--rust);
-    margin-bottom: 0.5rem;
-  }
-
-  .resource-category h3 {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.9rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--moss-deep);
-    margin-bottom: 1.8rem;
-  }
-
-  .resource-list {
-    list-style: none;
-  }
-
-  .resource-link {
-    display: block;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid rgba(26, 30, 22, 0.08);
-    transition: padding 0.3s ease;
-    position: relative;
-  }
-
-  .resource-link:last-child { border-bottom: none; }
-
-  .resource-link:hover {
-    padding-left: 0.6rem;
-  }
-
-  .resource-link:hover .resource-name {
-    color: var(--rust);
-  }
-
-  .resource-link:hover .resource-arrow {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .resource-name {
-    font-family: 'Fraunces', serif;
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: var(--ink);
-    transition: color 0.3s;
-    display: block;
-    margin-bottom: 0.2rem;
-  }
-
-  .resource-desc {
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-    opacity: 0.7;
-    line-height: 1.4;
-  }
-
-  .resource-arrow {
-    position: absolute;
-    top: 1rem;
-    right: 0;
-    font-family: 'Fraunces', serif;
-    font-size: 1rem;
-    color: var(--moss);
-    opacity: 0;
-    transform: translateX(-5px);
-    transition: opacity 0.3s, transform 0.3s;
-  }
-
-  /* ============ CONTACT ============ */
-  .contact {
-    background: var(--ink);
-    color: var(--bone);
-    padding: 8rem 5rem 4rem;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 5rem;
-    align-items: end;
-    padding-bottom: 5rem;
-    border-bottom: 1px solid rgba(250, 247, 239, 0.15);
-  }
-
-  .contact h2 {
-    color: var(--bone);
-    font-size: clamp(2.5rem, 6vw, 5rem);
-  }
-
-  .contact .section-label { color: var(--spore); }
-
-  .contact-email {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    color: var(--spore);
-    display: inline-block;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s, color 0.3s;
-    margin-bottom: 2rem;
-    word-break: break-all;
-  }
-
-  .contact-email:hover {
-    border-bottom-color: var(--spore);
-    color: var(--bone);
-  }
-
-  .contact-address {
-    font-family: 'Fraunces', serif;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: rgba(250, 247, 239, 0.75);
-  }
-
-  .contact-address .label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--rust);
-    display: block;
-    margin-bottom: 0.8rem;
-    font-style: normal;
-  }
-
-  /* CV Download */
-  .cv-block {
-    padding: 2rem;
-    border: 1px solid rgba(250, 247, 239, 0.2);
-    background: rgba(250, 247, 239, 0.03);
-    transition: background 0.4s;
-  }
-
-  .cv-block:hover { background: rgba(250, 247, 239, 0.06); }
-
-  .cv-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--rust);
-    margin-bottom: 0.8rem;
-  }
-
-  .cv-title {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 1.6rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .cv-meta {
-    font-size: 0.85rem;
-    color: rgba(250, 247, 239, 0.6);
-    margin-bottom: 1.5rem;
-  }
-
-  .cv-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--spore);
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 2px;
-    transition: color 0.3s;
-  }
-
-  .cv-link:hover { color: var(--bone); }
-
-  /* ============ FOOTER ============ */
-  footer {
-    padding-top: 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2rem;
-  }
-
-  .social-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .social-links a {
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(250, 247, 239, 0.7);
-    transition: color 0.3s;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
-  .social-links a:hover {
-    color: var(--spore);
-    border-bottom-color: var(--spore);
-  }
-
-  .footer-mark {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 0.9rem;
-    color: rgba(250, 247, 239, 0.5);
-  }
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { gap: 1.2rem; font-size: 0.7rem; }
-    .hero {
-      min-height: auto;
-      padding: 7rem 1.5rem 5rem;
-    }
-    .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-    }
-    .hero-image-wrap { order: -1; }
-    .hero-image-wrap img { max-width: 420px; }
-    .hero-flourish-br {
-      bottom: 1.5rem;
-      right: 1.5rem;
-      font-size: 0.6rem;
-    }
-    section { padding: 5rem 1.5rem; }
-    .about { grid-template-columns: 1fr; gap: 3rem; }
-    .skills-sidebar { grid-template-columns: repeat(2, 1fr) !important; gap: 2rem 0 !important; }
-    .skill-item { padding: 1.5rem !important; border-left: none !important; border-bottom: 1px solid rgba(26,30,22,0.1) !important; }
-    .project-card { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 0; }
-    .project-arrow { position: static; margin-top: 1rem; }
-    .project-desc { padding-right: 0; }
-    .news-item { grid-template-columns: 1fr; gap: 0.5rem; }
-    .contact { padding: 5rem 1.5rem 3rem; }
-    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .manifesto { padding: 6rem 1.5rem; }
-    .hero-meta { flex-wrap: wrap; gap: 1.5rem; }
-    .resources-grid { grid-template-columns: 1fr !important; }
-  }
-
-  @media (max-width: 600px) {
-    .nav-links li:nth-child(n+3) { display: none; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400;1,7..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Alexander J. Bradshaw",
+  "honorificPrefix": "Dr.",
+  "jobTitle": "Postdoctoral Researcher",
+  "affiliation": [{"@type": "CollegeOrUniversity", "name": "Clark University"}, {"@type": "CollegeOrUniversity", "name": "The Ohio State University"}],
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Utah"},
+  "email": "mailto:abradshaw@clarku.edu",
+  "knowsAbout": ["Mycology", "Phylogenomics", "Museomics", "Psilocybe", "Fungal natural products"],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=8fjP3nYAAAAJ",
+    "https://github.com/myco-bradshaw",
+    "https://www.linkedin.com/in/alexander-bradshaw-mycology/",
+    "https://www.researchgate.net/profile/Alexander-Bradshaw-3"
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <a href="#top" class="nav-mark">Home</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Research</a></li>
-    <li><a href="#news">News</a></li>
-    <li><a href="#resources">Resources</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">A. J. Bradshaw</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-
-  <div class="hero-inner">
-
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span class="dash"></span>
-        Postdoctoral Researcher · Clark University
-      </div>
-      <h1>
-        <span>Alexander</span>
-        <span>Bradshaw<span style="color: var(--rust); font-style: normal;">,</span></span>
-        <span class="italic">mycologist.</span>
-      </h1>
-      <p class="hero-tagline">
-        Studying the systematics, genomics, and morphological evolution of the kingdom Fungi — from magic mushrooms to the gilled polypores.
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Alexander J. Bradshaw</h1>
+      <p class="hero-statement">I study how fungi diversify, reading their history from genomes, field collections and century-old fungarium specimens.</p>
+      <ul class="roles">
+        <li>Postdoctoral researcher, Hibbett and Tabima labs, <span class="org">Clark University</span></li>
+        <li>Lecturer in psychedelic studies, <span class="org">The Ohio State University</span></li>
+      </ul>
+      <p class="hero-actions">
+        <a class="btn btn-solid" href="mailto:abradshaw@clarku.edu">Email me</a>
+        <a class="btn" href="https://drive.google.com/file/d/1otC4iLS6phLHID21BkZAHzJE_mxTaIuB/view?usp=drive_link">Download CV</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=8fjP3nYAAAAJ&amp;hl=en">Google Scholar</a>
       </p>
-      <div class="hero-meta">
-        <div>
-          Field
-          <strong>Evolutionary Biology</strong>
-        </div>
-        <div>
-          Based in
-          <strong>Worcester, MA</strong>
-        </div>
-        <div>
-          Lab
-          <strong>Hibbett &amp; Tabima</strong>
-        </div>
-      </div>
     </div>
-
-    <div class="hero-image-wrap">
-      <img src="images/research-interests.png" alt="Research interests — field collection, historical collections, systematics, ethnomycology, ecology, and genomics">
-    </div>
-
+    <figure class="hero-print">
+      <svg id="spore-print" viewBox="-210 -210 420 420" role="img" aria-labelledby="print-title">
+        <title id="print-title">A generated spore print: a dark purple-brown disk crossed by fine pale radial lines where the gills sat</title>
+      </svg>
+      <figcaption>A spore print, generated anew on each visit. <i>Psilocybe</i> drops its spores purple-brown.</figcaption>
+    </figure>
   </div>
-
-  <div class="hero-flourish-br">Est. Clark University · MA</div>
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section class="about" id="about">
-  <div>
-    <div class="section-label">01 — Biography</div>
-    <h2>A life in the <span class="italic">understory.</span></h2>
-  </div>
-  <div class="about-body">
-    <p>
-      Alexander Bradshaw is a mycologist and evolutionary biologist with experience across microbiology, working with bacterial and fungal specimens in both the field and the lab. He values biodiversity in all its forms — but holds a particular passion for <em>Fungi</em>.
-    </p>
-    <p>
-      His professional work spans museomics, genomics, systematics, conservation, DNA purification, ancient DNA analysis, phylogenetics, molecular biology, bioinformatics, biomechanics, and bioinspired materials. He believes that science is a collaborative act, and that working alongside diverse people and ideas is what drives the mycological community forward. In that spirit, he has conducted fieldwork across the globe — collaborating with friends and colleagues to deepen our understanding of fungal diversity.
-    </p>
-    <p>
-      His past and current research has focused on the systematics and evolution of <em>Psilocybe</em> — the genus of "magic mushrooms" producing psychoactive compounds with therapeutic potential for a host of mental health conditions. More broadly, he is drawn to the complexity and evolution of fungal secondary metabolites, which humans have used throughout history for food, medicine, and the reclamation of polluted environments.
-    </p>
-    <p>
-      Another understudied realm of mycology is the functional development of morphology — how a mushroom, mechanically and genetically, comes to be. In his postdoctoral work with Dr. David Hibbett and Dr. Javier Tabima, Alexander is studying the systematics, functional genetics, and population structure of <em>Lentinus tigrinus</em>: a gilled — and sometimes secotioid — polypore.
-    </p>
-  </div>
-
-  <div class="skills-sidebar" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-left: none; border-top: 1px solid rgba(26,30,22,0.2); padding-left: 0; padding-top: 3rem; margin-top: 2rem; position: static;">
-
-    <!-- 01 Fungal Diversity -->
-    <div class="skill-item" style="border-bottom: none; padding-right: 2rem;">
-      <svg class="skill-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-        <!-- Mushroom cluster: three different species to suggest diversity -->
-        <!-- Tall mushroom (left) -->
-        <path d="M 9 22 Q 9 14 15 14 Q 21 14 21 22 Z"/>
-        <line x1="11" y1="22" x2="19" y2="22"/>
-        <path d="M 13 22 L 13 34 Q 13 36 15 36 Q 17 36 17 34 L 17 22"/>
-        <!-- Medium mushroom (center) -->
-        <path d="M 19 28 Q 19 22 25 22 Q 31 22 31 28 Z"/>
-        <line x1="21" y1="28" x2="29" y2="28"/>
-        <path d="M 23 28 L 23 37 Q 23 39 25 39 Q 27 39 27 37 L 27 28"/>
-        <!-- Small mushroom (right) -->
-        <path d="M 31 32 Q 31 27 35 27 Q 39 27 39 32 Z"/>
-        <line x1="32" y1="32" x2="38" y2="32"/>
-        <path d="M 33.5 32 L 33.5 38 Q 33.5 39 35 39 Q 36.5 39 36.5 38 L 36.5 32"/>
-        <!-- Ground line -->
-        <line x1="5" y1="41" x2="43" y2="41" opacity="0.4"/>
-      </svg>
-      <div class="skill-num">01</div>
-      <div class="skill-name">Fungal <span class="italic">Diversity</span></div>
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap section-grid">
+    <h2 id="about-h" class="section-label">About</h2>
+    <div class="section-body about">
+      <figure class="portrait">
+        <img src="images/field-collecting.jpg" alt="Alex Bradshaw holding two freshly collected mushrooms in the field" width="184" height="203">
+      </figure>
+      <div class="prose">
+        <p>I'm a mycologist and evolutionary biologist. My work asks how fungal lineages arise, spread and acquire new chemistry, and I answer it with phylogenomics, population genomics and DNA recovered from museum collections.</p>
+        <p>I earned my PhD in 2022 at the University of Utah, working with Bryn Dentinger at the Natural History Museum of Utah. I'm now a postdoctoral researcher at Clark University with David Hibbett and Javier Tabima, and since fall 2026 I also teach psychedelic studies at The Ohio State University.</p>
+        <p>My fieldwork has taken me to more than twelve countries, including Central and South America, Southeast Asia, Europe and New Zealand. Much of my work depends on partnerships with fungaria, culture collections and local mycologists, and I build those collaborations deliberately.</p>
+      </div>
     </div>
-
-    <!-- 02 Collections Research -->
-    <div class="skill-item" style="border-bottom: none; padding-right: 2rem; padding-left: 2rem; border-left: 1px solid rgba(26,30,22,0.1);">
-      <svg class="skill-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-        <!-- Specimen in a herbarium jar / archive vial -->
-        <!-- Jar outline -->
-        <path d="M 16 10 L 16 12 L 14 14 L 14 40 Q 14 42 16 42 L 32 42 Q 34 42 34 40 L 34 14 L 32 12 L 32 10 Z"/>
-        <line x1="15" y1="10" x2="33" y2="10"/>
-        <!-- Label -->
-        <rect x="18" y="24" width="12" height="8" rx="0.5" opacity="0.6"/>
-        <line x1="20" y1="27" x2="28" y2="27" opacity="0.5"/>
-        <line x1="20" y1="29.5" x2="26" y2="29.5" opacity="0.5"/>
-        <!-- Specimen inside (small mushroom) -->
-        <path d="M 20 18 Q 20 15 24 15 Q 28 15 28 18 Z"/>
-        <line x1="22" y1="20" x2="26" y2="20"/>
-        <!-- Cork top -->
-        <line x1="18" y1="12" x2="30" y2="12" opacity="0.5"/>
-      </svg>
-      <div class="skill-num">02</div>
-      <div class="skill-name">Collections <span class="italic">Research</span></div>
-    </div>
-
-    <!-- 03 Genomics -->
-    <div class="skill-item" style="border-bottom: none; padding-right: 2rem; padding-left: 2rem; border-left: 1px solid rgba(26,30,22,0.1);">
-      <svg class="skill-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-        <!-- DNA double helix -->
-        <path d="M 14 6 Q 34 18 14 30 Q 34 42 14 42"/>
-        <path d="M 34 6 Q 14 18 34 30 Q 14 42 34 42"/>
-        <!-- Base pair rungs -->
-        <line x1="17" y1="10" x2="31" y2="10"/>
-        <line x1="20" y1="14" x2="28" y2="14"/>
-        <line x1="20" y1="18" x2="28" y2="18"/>
-        <line x1="17" y1="22" x2="31" y2="22"/>
-        <line x1="17" y1="26" x2="31" y2="26"/>
-        <line x1="20" y1="30" x2="28" y2="30"/>
-        <line x1="20" y1="34" x2="28" y2="34"/>
-        <line x1="17" y1="38" x2="31" y2="38"/>
-      </svg>
-      <div class="skill-num">03</div>
-      <div class="skill-name"><span class="italic">Genomics</span></div>
-    </div>
-
-    <!-- 04 Computational Biology -->
-    <div class="skill-item" style="border-bottom: none; padding-left: 2rem; border-left: 1px solid rgba(26,30,22,0.1);">
-      <svg class="skill-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-        <!-- Phylogenetic tree / dendrogram -->
-        <!-- Root -->
-        <line x1="6" y1="24" x2="14" y2="24"/>
-        <!-- First split -->
-        <line x1="14" y1="12" x2="14" y2="36"/>
-        <line x1="14" y1="12" x2="22" y2="12"/>
-        <line x1="14" y1="36" x2="22" y2="36"/>
-        <!-- Second splits -->
-        <line x1="22" y1="8" x2="22" y2="16"/>
-        <line x1="22" y1="8" x2="32" y2="8"/>
-        <line x1="22" y1="16" x2="32" y2="16"/>
-        <line x1="22" y1="32" x2="22" y2="40"/>
-        <line x1="22" y1="32" x2="32" y2="32"/>
-        <line x1="22" y1="40" x2="32" y2="40"/>
-        <!-- Third split (top) -->
-        <line x1="32" y1="5" x2="32" y2="11"/>
-        <line x1="32" y1="5" x2="40" y2="5"/>
-        <line x1="32" y1="11" x2="40" y2="11"/>
-        <!-- Terminal taxa dots -->
-        <circle cx="40" cy="5" r="1.3" fill="currentColor"/>
-        <circle cx="40" cy="11" r="1.3" fill="currentColor"/>
-        <circle cx="32" cy="16" r="1.3" fill="currentColor"/>
-        <circle cx="32" cy="32" r="1.3" fill="currentColor"/>
-        <circle cx="32" cy="40" r="1.3" fill="currentColor"/>
-      </svg>
-      <div class="skill-num">04</div>
-      <div class="skill-name">Computational <span class="italic">Biology</span></div>
-    </div>
-
   </div>
 </section>
 
-<!-- ============ MANIFESTO ============ -->
-<section class="manifesto">
-  <p class="manifesto-text">
-    "Embracing the <em>breadth</em> of biological and chemical diversity that fungi exhibit is paramount to understanding their role in nature — how they <em>shape</em> the environment around them, and how they <em>influence</em> the organisms they interact with."
-  </p>
-  <div class="manifesto-attribution">— Research philosophy</div>
+<!-- ============ RESEARCH ============ -->
+<section class="section" id="research" aria-labelledby="research-h">
+  <div class="wrap section-grid">
+    <h2 id="research-h" class="section-label">Research</h2>
+    <div class="section-body">
+      <p class="lede">Five connected lines of work. Each starts from specimens, wild or archived, and ends in a genome-scale answer.</p>
+
+      <article class="program">
+        <h3><i>Psilocybe</i> and the evolution of psychedelic mushrooms</h3>
+        <p>Where did psilocybin come from, and how did the world's most cultivated magic mushroom get here? I built the first genome-scale phylogeny of <i>Psilocybe</i> and traced the history of its psilocybin gene cluster. With colleagues in South Africa and Zimbabwe I described <i>P. ochraceocentrata</i>, the closest wild relative of <i>P. cubensis</i>. DNA testing of fungarium collections also showed that many <i>Psilocybe</i> specimens carry the wrong name.</p>
+        <p class="refs">Key papers: <a href="https://doi.org/10.1073/pnas.2311245121">PNAS 2024</a>, <a href="https://doi.org/10.1098/rspb.2025.2270">Proc. R. Soc. B 2026</a>, <a href="https://doi.org/10.1128/aem.01498-22">Appl. Environ. Microbiol. 2022</a></p>
+      </article>
+
+      <article class="program">
+        <h3>Museomics: genomes from fungarium specimens</h3>
+        <p>The world's fungaria hold type specimens and centuries of collections that were never meant to be sequenced. I develop methods to recover whole genomes from dried material, including work on the Kew Fungarium's historical collections and a genome-scale revision of the lorchels (false morels), some sequenced from specimens collected in 1960.</p>
+        <p class="refs">Key papers: <a href="https://doi.org/10.1111/nph.70472">New Phytologist 2026</a>, <a href="https://doi.org/10.1016/j.ympev.2025.108286">Mol. Phylogenet. Evol. 2025</a>, <a href="https://doi.org/10.1080/00275514.2024.2314963">Mycologia 2024</a></p>
+      </article>
+
+      <article class="program">
+        <h3>Fungal genomes, development and natural products</h3>
+        <p>At Clark I study the systematics, functional genetics and population structure of <i>Lentinus tigrinus</i> and its relatives as part of an NSF-funded project on how mushroom form develops. I also assemble reference genomes and map biosynthetic gene clusters in fungi such as the endangered agarikon, <i>Basidiobolus</i>, and the nematode-trapping genus <i>Hohenbuehelia</i>. I'm continuing work on <i>Cyttaria</i>, an obligate parasite of southern beech, and its coevolution with its host.</p>
+        <p class="refs">Key papers: <a href="https://doi.org/10.1093/g3journal/jkag237">G3 2026</a>, <a href="https://doi.org/10.1080/00275514.2026.2619989">Mycologia 2026</a>, <a href="https://doi.org/10.1016/j.ympev.2026.108771">Mol. Phylogenet. Evol. 2026</a></p>
+      </article>
+
+      <article class="program">
+        <h3>Fungi in hosts and habitats</h3>
+        <p>Fungi live inside other organisms more often than we notice. I use metabarcoding to characterise mycobiomes, from the gut of Fowler's toads moving into captivity to the feces of small mammals, which turn out to be a record of where cryptic fungi live. The same tools authenticate wild mushrooms sold as food.</p>
+        <p class="refs">Key papers: <a href="https://doi.org/10.1002/ece3.73430">Ecology and Evolution 2026</a>, <a href="https://doi.org/10.1002/edn3.281">Environmental DNA 2022</a>, <a href="https://doi.org/10.7717/peerj.11747">PeerJ 2021</a></p>
+      </article>
+
+      <article class="program">
+        <h3>Fungal materials</h3>
+        <p>With materials engineers I study how fungal tissues are built, from the melanised outer layer of <i>Armillaria</i> rhizomorphs to the way growth medium shapes hyphal networks, with an eye toward bio-inspired materials.</p>
+        <p class="refs">Key papers: <a href="https://doi.org/10.1016/j.jmbbm.2021.104934">J. Mech. Behav. Biomed. Mater. 2022</a>, <a href="https://doi.org/10.1016/j.jmrt.2023.05.013">J. Mater. Res. Technol. 2023</a></p>
+      </article>
+
+      <div class="gallery">
+        <figure><img src="images/fungarium-sampling.jpg" alt="Sampling a dried specimen at a fungarium bench" loading="lazy" width="174" height="234"><figcaption>Sampling a historical collection</figcaption></figure>
+        <figure><img src="images/psilocybe-in-grass.jpg" alt="Two mushrooms with pale caps growing in grass" loading="lazy" width="191" height="192"><figcaption>Fruiting bodies in the field</figcaption></figure>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ============ PROJECTS ============ -->
-<section class="projects" id="projects">
-  <div class="section-label" style="color: var(--spore);">02 — Research</div>
-  <h2>Three genera, <span class="italic">one question:</span><br>how do fungi become what they are?</h2>
-
-  <div class="project-grid">
-
-    <a href="#" class="project-card">
-      <div class="project-num">/ 001</div>
-      <div class="project-header">
-        <h3>Psilocybe</h3>
-        <div class="project-subtitle">Systematics · Biochemistry · Evolution</div>
+<!-- ============ PUBLICATIONS ============ -->
+<section class="section" id="publications" aria-labelledby="pubs-h">
+  <div class="wrap section-grid">
+    <h2 id="pubs-h" class="section-label">Publications</h2>
+    <div class="section-body">
+      <div class="pub-tools">
+        <p class="pub-count"><strong>19</strong> peer-reviewed papers, <strong>6</strong> as first author <span class="key" aria-hidden="true"></span>. <a href="https://scholar.google.com/citations?user=8fjP3nYAAAAJ&amp;hl=en">Full record on Google Scholar</a></p>
+        <div class="filter" role="group" aria-label="Filter publications">
+          <button type="button" aria-pressed="true" data-filter="all">All papers</button>
+          <button type="button" aria-pressed="false" data-filter="first">First author</button>
+        </div>
       </div>
-      <p class="project-desc">
-        The taxonomy and evolutionary history of the magic mushrooms — a genus whose psychoactive secondary metabolites carry profound therapeutic potential. Museum-scale sequencing and phylogenomics across the genus.
-      </p>
-      <span class="project-arrow">→</span>
-    </a>
 
-    <a href="#" class="project-card">
-      <div class="project-num">/ 002</div>
-      <div class="project-header">
-        <h3>Cyttaria</h3>
-        <div class="project-subtitle">Gondwanan Biogeography · Host Coevolution</div>
+      <div class="pub-year">
+        <h3>2026</h3>
+        <ol class="pubs">
+          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Sharp C, Van Der Merwe B, Tremble KS, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1098/rspb.2025.2270">Discovery of the closest free-living relative of the domesticated ‘magic mushroom’ <i>Psilocybe cubensis</i> in Africa.</a> <span class="venue"><i>Proceedings of the Royal Society B</i> 293(2066).</span></li>
+          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Poo S, Malter TE, Strasbaugh RM, Bodner B, Hincher MR, Devan-Song A, Tabima JF.</span> <a class="title" href="https://doi.org/10.1002/ece3.73430">Characterization of a core fungal community and captivity-induced gut “mycobiome” change in Fowler's toad (<i>Anaxyrus fowleri</i>).</a> <span class="venue"><i>Ecology and Evolution</i> 16(4): e73430.</span></li>
+          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Tabima JF, McCullough EL.</span> <a class="title" href="https://doi.org/10.1093/g3journal/jkag256">Draft genome assembly of the green-bronze dung beetle, <i>Onthophagus orpheus</i>.</a> <span class="venue"><i>G3: Genes, Genomes, Genetics</i> 16(11).</span></li>
+          <li><span class="authors">Prabhu PP, <b>Bradshaw AJ</b>, Consiglio G, Setti L, Thorn RG, Hibbett DS.</span> <a class="title" href="https://doi.org/10.1016/j.ympev.2026.108771">Global phylogeny and biogeography of the nematode-trapping mushroom genus <i>Hohenbuehelia</i>.</a> <span class="venue"><i>Molecular Phylogenetics and Evolution</i> 227: 108771.</span></li>
+          <li><span class="authors">Bennett PI, Bair ZJ, <b>Bradshaw AJ</b>, Stamets P.</span> <a class="title" href="https://doi.org/10.1093/g3journal/jkag237">Genomic characterization of the endangered medicinal polypore agarikon (<i>Laricifomes officinalis</i> syn. <i>Fomitopsis officinalis</i>).</a> <span class="venue"><i>G3: Genes, Genomes, Genetics</i> 16(11).</span></li>
+          <li><span class="authors">Carleton JP, <b>Bradshaw AJ</b>, Cleary LP, Hincher MR, Bushley K, Tabima JF.</span> <a class="title" href="https://doi.org/10.1080/00275514.2026.2619989">Unraveling the genomic and phylogenetic complexity of the under-studied microfungus <i>Basidiobolus</i>: insights from 19 newly sequenced genomes.</a> <span class="venue"><i>Mycologia</i> 118(3): 482–495.</span></li>
+          <li><span class="authors">Varga T, Woods R, Pitsillides F, et al. (incl. <b>Bradshaw AJ</b>).</span> <a class="title" href="https://doi.org/10.1111/nph.70472">Whole genome sequencing of historical specimens from the world's largest fungal collection yields high-quality assemblies.</a> <span class="venue"><i>New Phytologist</i> 251(2): 752–767.</span></li>
+        </ol>
       </div>
-      <p class="project-desc">
-        A Southern Hemisphere genus obligately associated with <em style="font-style: italic;">Nothofagus</em> — the southern beeches. A living record of ancient continental drift, studied through fieldwork across Patagonia and beyond.
-      </p>
-      <span class="project-arrow">→</span>
-    </a>
 
-    <a href="#" class="project-card">
-      <div class="project-num">/ 003</div>
-      <div class="project-header">
-        <h3>Lentinus tigrinus</h3>
-        <div class="project-subtitle">Functional Genomics · Morphology</div>
+      <div class="pub-year">
+        <h3>2025</h3>
+        <ol class="pubs">
+          <li><span class="authors">Dirks AC, Methven AS, Miller AN, et al. (incl. <b>Bradshaw AJ</b>).</span> <a class="title" href="https://doi.org/10.1016/j.ympev.2025.108286">Phylogenomic insights into the taxonomy, ecology, and mating systems of the lorchel family Discinaceae (Pezizales, Ascomycota).</a> <span class="venue"><i>Molecular Phylogenetics and Evolution</i> 205: 108286.</span></li>
+        </ol>
       </div>
-      <p class="project-desc">
-        A gilled — and sometimes secotioid — polypore mushroom. Current postdoctoral work with the Hibbett &amp; Tabima labs investigating the genetic architecture underlying mushroom form.
-      </p>
-      <span class="project-arrow">→</span>
-    </a>
 
+      <div class="pub-year">
+        <h3>2024</h3>
+        <ol class="pubs">
+          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Ramírez-Cruz V, Awan AR, Furci G, Guzmán-Dávalos L, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1073/pnas.2311245121">Phylogenomics of the psychoactive mushroom genus <i>Psilocybe</i> and evolution of the psilocybin biosynthetic gene cluster.</a> <span class="venue"><i>Proceedings of the National Academy of Sciences</i>.</span></li>
+          <li><span class="authors">Tremble K, Henkel T, <b>Bradshaw A</b>, Domnauer C, Brown LM, Thám LX, Furci G, Aime MC, Moncalvo J-M, Dentinger B.</span> <a class="title" href="https://doi.org/10.1080/00275514.2024.2314963">A revised phylogeny of Boletaceae using whole genome sequences.</a> <span class="venue"><i>Mycologia</i>.</span></li>
+          <li><span class="authors">Zalesky T, <b>Bradshaw AJ</b>, Bair ZJ, Meyer KW, Stamets P.</span> <a class="title" href="https://doi.org/10.1080/00275514.2024.2363135">Fungal cryopreservation across 61 genera: practical application and method evaluation.</a> <span class="venue"><i>Mycologia</i>.</span></li>
+        </ol>
+      </div>
+
+      <div class="pub-year">
+        <h3>2023</h3>
+        <ol class="pubs">
+          <li><span class="authors">Hotz EC, <b>Bradshaw AJ</b>, Elliott C, Carlson K, Dentinger BTM, Naleway SE.</span> <a class="title" href="https://doi.org/10.1016/j.jmrt.2023.05.013">Effect of agar concentration on structure and physiology of fungal hyphal systems.</a> <span class="venue"><i>Journal of Materials Research and Technology</i>.</span></li>
+        </ol>
+      </div>
+
+      <div class="pub-year">
+        <h3>2022</h3>
+        <ol class="pubs">
+          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Backman TA, Ramírez-Cruz V, Forrister DL, Winter JM, Guzmán-Dávalos L, Furci G, Stamets P, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1128/aem.01498-22">DNA authentication and chemical analysis of <i>Psilocybe</i> mushrooms reveal widespread misdeterminations in fungaria and inconsistencies in metabolites.</a> <span class="venue"><i>Applied and Environmental Microbiology</i>.</span></li>
+          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Autumn KC, Rickart EA, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1002/edn3.281">On the origin of feces: fungal diversity, distribution, and conservation implications from feces of small mammals.</a> <span class="venue"><i>Environmental DNA</i>.</span></li>
+          <li><span class="authors">Porter DL, <b>Bradshaw AJ</b>, Nielsen RH, Newell P, Dentinger BTM, Naleway SE.</span> <a class="title" href="https://doi.org/10.1016/j.jmbbm.2021.104934">The melanized layer of <i>Armillaria ostoyae</i> rhizomorphs: its protective role and functions.</a> <span class="venue"><i>Journal of the Mechanical Behavior of Biomedical Materials</i>.</span></li>
+          <li><span class="authors">Castro-Jauregui O, Ramírez-Cruz V, <b>Bradshaw AJ</b>, Cortés-Pérez A, Guzmán-Dávalos L.</span> <a class="title" href="https://jardinharaveri.com/ediciones-publicadas/">The sacred mushrooms of the genus <i>Psilocybe</i> in Jalisco.</a> <span class="venue"><i>Haravéri Botanical Garden Quarterly Bulletin</i>.</span></li>
+        </ol>
+      </div>
+
+      <div class="pub-year">
+        <h3>2021</h3>
+        <ol class="pubs">
+          <li><span class="authors">Cutler WD II, <b>Bradshaw AJ</b>, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.7717/peerj.11747">What's for dinner this time?: DNA authentication of “wild mushrooms” in food products in the USA.</a> <span class="venue"><i>PeerJ</i>.</span></li>
+          <li><span class="authors">Hendriksen JJ, Lee HJ, <b>Bradshaw AJ</b>, Namba K, Chevance FFV, Minamino T, Hughes KT.</span> <a class="title" href="https://doi.org/10.1128/mBio.02392-21">Genetic analysis of the <i>Salmonella</i> FliE protein that forms the base of the flagellar axial structure.</a> <span class="venue"><i>mBio</i>.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEACHING & MENTORING ============ -->
+<section class="section" id="teaching" aria-labelledby="teach-h">
+  <div class="wrap section-grid">
+    <h2 id="teach-h" class="section-label">Teaching and mentoring</h2>
+    <div class="section-body prose">
+      <p>Since fall 2026 I've been a lecturer in psychedelic studies at The Ohio State University.</p>
+      <p>I've mentored about fifteen students in field collecting, molecular lab work and bioinformatics. Most of my analyses run as open, reproducible <a href="https://github.com/myco-bradshaw">Nextflow pipelines on GitHub</a>, which double as teaching material.</p>
+      <div class="callout">
+        <h3>Working with me</h3>
+        <p>I'm interested in hearing from students and collaborators working on fungal diversity, genomics or natural products. Send a short note about what you'd like to work on and a CV.</p>
+        <a class="btn btn-solid" href="mailto:abradshaw@clarku.edu?subject=Working%20together">Get in touch</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ============ NEWS ============ -->
-<section class="news" id="news">
-  <div class="news-header">
-    <div>
-      <div class="section-label">03 — Dispatches</div>
-      <h2>From the <span class="italic">field & lab.</span></h2>
+<section class="section" id="news" aria-labelledby="news-h">
+  <div class="wrap section-grid">
+    <h2 id="news-h" class="section-label">News</h2>
+    <div class="section-body">
+      <ol class="news">
+        <li><time datetime="2026-11">Nov 2026</time><p>Two reference genomes out in <i>G3</i>: the dung beetle <a href="https://doi.org/10.1093/g3journal/jkag256"><i>Onthophagus orpheus</i></a> and the endangered polypore <a href="https://doi.org/10.1093/g3journal/jkag237">agarikon</a>. A global phylogeny of the nematode-trapping <a href="https://doi.org/10.1016/j.ympev.2026.108771"><i>Hohenbuehelia</i></a> followed in <i>MPE</i>.</p></li>
+        <li><time datetime="2026-08">Fall 2026</time><p>Started teaching psychedelic studies at The Ohio State University.</p></li>
+        <li><time datetime="2026-04">Apr 2026</time><p>Our study of how captivity reshapes the gut mycobiome of Fowler's toads is <a href="https://doi.org/10.1002/ece3.73430">out in <i>Ecology and Evolution</i></a>.</p></li>
+        <li><time datetime="2026-03">Mar 2026</time><p>We described <i>Psilocybe ochraceocentrata</i>, the closest wild relative of <i>P. cubensis</i>, <a href="https://doi.org/10.1098/rspb.2025.2270">in <i>Proceedings B</i></a>. Coverage in <a href="https://www.scientificamerican.com/article/where-did-magic-mushrooms-come-from-scientists-just-got-closer-to-an-answer/">Scientific American</a> and <a href="https://www.discovermagazine.com/meet-the-newly-discovered-cousin-of-the-world-s-most-popular-magic-mushroom-48802">Discover</a>.</p></li>
+        <li><time datetime="2024-07">Jul 2024</time><p>Collecting <i>Lentinus tigrinus</i> across Illinois with the Hibbett lab. <a href="https://hibbettlablog.wordpress.com/2024/07/19/illinois-expedition-2024/">Read the trip report</a>.</p></li>
+      </ol>
+      <div class="press">
+        <h3>In the press</h3>
+        <ul>
+          <li><a href="https://www.scientificamerican.com/article/where-did-magic-mushrooms-come-from-scientists-just-got-closer-to-an-answer/">Scientific American</a></li>
+          <li><a href="https://www.discovermagazine.com/meet-the-newly-discovered-cousin-of-the-world-s-most-popular-magic-mushroom-48802">Discover</a></li>
+          <li><a href="https://www.clarku.edu/news/2025/04/01/discovering-a-magic-mushroom-was-no-trick/">Clark University News</a></li>
+          <li><a href="https://www.su.ac.za/en/node/24338">Stellenbosch University</a></li>
+          <li><a href="https://allafrica.com/stories/202604100004.html">AllAfrica</a></li>
+          <li>VICE</li>
+          <li>ABC Australia</li>
+          <li>RNZ</li>
+        </ul>
+      </div>
     </div>
-    <p class="lead">
-      Updates on ongoing projects, fieldwork, collaborations, and publications from the lab.
-    </p>
-  </div>
-
-  <ul class="news-list">
-    <li>
-      <a href="https://hibbettlablog.wordpress.com/2024/07/19/illinois-expedition-2024/" class="news-item" target="_blank" rel="noopener">
-        <span class="news-date">19 Jul · 2024</span>
-        <span class="news-title">Illinois expedition — collecting <em>Lentinus tigrinus</em> across the Midwest.</span>
-        <span class="news-arrow">↗</span>
-      </a>
-    </li>
-    <li>
-      <a href="https://fieldnotesjournal.org/current-issue" class="news-item" target="_blank" rel="noopener">
-        <span class="news-date">Spring · 2024</span>
-        <span class="news-title">Grahm publishes on <em>Psilocybe</em> diversity at the University of Washington. Congratulations!</span>
-        <span class="news-arrow">↗</span>
-      </a>
-    </li>
-    <li>
-      <a href="#" class="news-item">
-        <span class="news-date">Ongoing</span>
-        <span class="news-title">New phylogenomic work on the polypore <em>Lentinus</em> is underway — stay tuned for preprints.</span>
-        <span class="news-arrow">↗</span>
-      </a>
-    </li>
-  </ul>
-</section>
-
-<!-- ============ RESOURCES / USEFUL LINKS ============ -->
-<section class="resources" id="resources">
-  <div class="resources-header">
-    <div>
-      <div class="section-label">04 — Resources</div>
-      <h2>A mycologist's <span class="italic">field guide.</span></h2>
-    </div>
-    <p class="lead">
-      Curated links to the databases, archives, tools, and labs that I return to again and again — shared here for students and fellow researchers.
-    </p>
-  </div>
-
-  <div class="resources-grid">
-
-    <!-- Institutional -->
-    <div class="resource-category">
-      <div class="resource-category-label">§ 01</div>
-      <h3>Institutional</h3>
-      <ul class="resource-list">
-        <li>
-          <a class="resource-link" href="https://www.indexfungorum.org/names/Names.asp?pg=3" target="_blank" rel="noopener">
-            <span class="resource-name">Index Fungorum</span>
-            <span class="resource-desc">Species search and nomenclature</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://www.mycobank.org/" target="_blank" rel="noopener">
-            <span class="resource-name">MycoBank</span>
-            <span class="resource-desc">Fungal taxonomic database</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://sweetgum.nybg.org/science/ih/" target="_blank" rel="noopener">
-            <span class="resource-name">Index Herbariorum</span>
-            <span class="resource-desc">Global collection institution lookup</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://www.mycoportal.org/portal/" target="_blank" rel="noopener">
-            <span class="resource-name">MycoPortal</span>
-            <span class="resource-desc">Database of fungal collections from holding institutions</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://mycocosm.jgi.doe.gov/mycocosm/home" target="_blank" rel="noopener">
-            <span class="resource-name">MycoCosm</span>
-            <span class="resource-desc">Home of the 10,000 fungal genome project</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="http://www.cybertruffle.org.uk/eng/" target="_blank" rel="noopener">
-            <span class="resource-name">Cyber Truffle</span>
-            <span class="resource-desc">General information about Fungi</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://www.biodiversitylibrary.org/" target="_blank" rel="noopener">
-            <span class="resource-name">Biodiversity Heritage Library</span>
-            <span class="resource-desc">Open access online library of texts predating digital publication</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Conservation and Diversity -->
-    <div class="resource-category">
-      <div class="resource-category-label">§ 02</div>
-      <h3>Conservation &amp; Diversity</h3>
-      <ul class="resource-list">
-        <li>
-          <a class="resource-link" href="https://www.iucnredlist.org/" target="_blank" rel="noopener">
-            <span class="resource-name">IUCN Red List</span>
-            <span class="resource-desc">Information on threatened species and conservation efforts</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://redlist.info/en/iucn/welcome" target="_blank" rel="noopener">
-            <span class="resource-name">IUCN Red List for Fungi</span>
-            <span class="resource-desc">Conservation efforts specific to Fungi</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://www.gbif.org/" target="_blank" rel="noopener">
-            <span class="resource-name">GBIF</span>
-            <span class="resource-desc">The Global Biodiversity Information Facility</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://aftol.umn.edu/" target="_blank" rel="noopener">
-            <span class="resource-name">AFTOL</span>
-            <span class="resource-desc">A Fungal Tree of Life</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://www.ala.org.au/" target="_blank" rel="noopener">
-            <span class="resource-name">Atlas of Living Australia</span>
-            <span class="resource-desc">Australian biodiversity data portal</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://www.nybg.org/bsci/res/hall/" target="_blank" rel="noopener">
-            <span class="resource-name">Macrofungi of Costa Rica</span>
-            <span class="resource-desc">NYBG research collection</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://sweetgum.nybg.org/science/projects/boletineae/" target="_blank" rel="noopener">
-            <span class="resource-name">Boletineae</span>
-            <span class="resource-desc">Surveys &amp; Revisions</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Fungal Culture Collections -->
-    <div class="resource-category">
-      <div class="resource-category-label">§ 03</div>
-      <h3>Culture Collections</h3>
-      <ul class="resource-list">
-        <li>
-          <a class="resource-link" href="https://wi.knaw.nl/Collection" target="_blank" rel="noopener">
-            <span class="resource-name">WI-KNAW</span>
-            <span class="resource-desc">Westerdijk Fungal Biodiversity Institute culture collection</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://www.landcareresearch.co.nz/tools-and-resources/collections/icmp-culture-collection/" target="_blank" rel="noopener">
-            <span class="resource-name">ICMP</span>
-            <span class="resource-desc">International Collection of Microorganisms from Plants</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Biological Analysis -->
-    <div class="resource-category">
-      <div class="resource-category-label">§ 04</div>
-      <h3>Biological Analysis</h3>
-      <ul class="resource-list">
-        <li>
-          <a class="resource-link" href="https://mafft.cbrc.jp/alignment/server/index.html" target="_blank" rel="noopener">
-            <span class="resource-name">MAFFT</span>
-            <span class="resource-desc">Multiple sequence aligner online server</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="http://iqtree.cibiv.univie.ac.at/" target="_blank" rel="noopener">
-            <span class="resource-name">IQ-TREE</span>
-            <span class="resource-desc">Phylogenetic tree building webserver</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://fungismash.secondarymetabolites.org/#!/start" target="_blank" rel="noopener">
-            <span class="resource-name">fungiSMASH</span>
-            <span class="resource-desc">Secondary metabolism analysis webserver</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://nf-co.re/" target="_blank" rel="noopener">
-            <span class="resource-name">nf-core</span>
-            <span class="resource-desc">Pre-built and standardized bioinformatic pipelines</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Lab Affiliations -->
-    <div class="resource-category" style="grid-column: 1 / -1;">
-      <div class="resource-category-label">§ 05</div>
-      <h3>Lab Affiliations — <span style="font-style: normal; color: var(--ink-soft); font-size: 1.1rem;">Previous &amp; Current</span></h3>
-      <ul class="resource-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 3rem;">
-        <li>
-          <a class="resource-link" href="https://dentingerlab.org/" target="_blank" rel="noopener">
-            <span class="resource-name">Dentinger Lab</span>
-            <span class="resource-desc">PhD · University of Utah</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://hibbettlablog.wordpress.com/" target="_blank" rel="noopener">
-            <span class="resource-name">Hibbett Lab</span>
-            <span class="resource-desc">Postdoctoral · Clark University</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a class="resource-link" href="https://tabima-lab.netlify.app/" target="_blank" rel="noopener">
-            <span class="resource-name">Tabima Lab</span>
-            <span class="resource-desc">Postdoctoral · Clark University</span>
-            <span class="resource-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="contact" id="contact">
-  <div class="contact-grid">
-    <div>
-      <div class="section-label">05 — Correspondence</div>
-      <h2>Let's talk <span class="italic">mycology.</span></h2>
-      <a href="mailto:Abradshaw@clarku.edu" class="contact-email">Abradshaw@clarku.edu</a>
-      <div class="contact-address">
-        <span class="label">Find me at</span>
-        The Lasry Center for Bioscience<br>
-        15 Maywood Street<br>
-        Worcester, MA 01610
+<section class="section contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap section-grid">
+    <h2 id="contact-h" class="section-label">Contact</h2>
+    <div class="section-body contact-grid">
+      <div>
+        <p class="contact-email"><a href="mailto:abradshaw@clarku.edu">abradshaw@clarku.edu</a></p>
+        <address>Lasry Center for Bioscience<br>Clark University<br>15 Maywood Street<br>Worcester, MA 01610</address>
       </div>
-    </div>
-
-    <div class="cv-block">
-      <div class="cv-label">Document</div>
-      <div class="cv-title">Curriculum Vitae</div>
-      <div class="cv-meta">Last updated — October 2024</div>
-      <a href="https://drive.google.com/file/d/1otC4iLS6phLHID21BkZAHzJE_mxTaIuB/view?usp=drive_link" class="cv-link" target="_blank" rel="noopener">
-        Download PDF →
-      </a>
+      <ul class="profiles">
+        <li><a href="https://drive.google.com/file/d/1otC4iLS6phLHID21BkZAHzJE_mxTaIuB/view?usp=drive_link">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.com/citations?user=8fjP3nYAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="https://github.com/myco-bradshaw">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/alexander-bradshaw-mycology/">LinkedIn</a></li>
+        <li><a href="https://www.researchgate.net/profile/Alexander-Bradshaw-3">ResearchGate</a></li>
+      </ul>
     </div>
   </div>
-
-  <footer>
-    <ul class="social-links">
-      <li><a href="https://github.com/myco-bradshaw" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/alexander-bradshaw-mycology/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://www.researchgate.net/profile/Alexander-Bradshaw-3" target="_blank" rel="noopener">ResearchGate</a></li>
-      <li><a href="https://scholar.google.com/citations?user=8fjP3nYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-    </ul>
-    <div class="footer-mark">© Alexander Bradshaw · MMXXVI</div>
-  </footer>
 </section>
 
-<script>
-  // Smooth scroll offset for nav
-  document.querySelectorAll('nav a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const id = link.getAttribute('href');
-      if (id === '#top') {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
-  });
+</main>
 
-  // Intersection observer — reveal sections on scroll
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1 });
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Alexander J. Bradshaw</p>
+  </div>
+</footer>
 
-  document.querySelectorAll('section').forEach((sec, i) => {
-    if (i === 0) return; // skip hero
-    sec.style.opacity = '0';
-    sec.style.transform = 'translateY(40px)';
-    sec.style.transition = 'opacity 1s ease, transform 1s ease';
-    observer.observe(sec);
-  });
-</script>
-
+<script src="js/site.js"></script>
 </body>
 </html>
