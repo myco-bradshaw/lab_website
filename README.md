@@ -5,12 +5,19 @@ Static site for Dr. Alexander J. Bradshaw, mycologist and evolutionary biologist
 ## Structure
 
 ```
-index.html          all page content, one section per <!-- ===== NAME ===== --> banner
+index.html          home: intro, about, research overview, recent news, selected papers
+research.html       the five research programs
+publications.html   full publication list with first-author filter
+teaching.html       teaching, mentoring, prospective students
+news.html           news and press
+contact.html        email, address, profiles, CV
 css/style.css       design tokens at the top (:root), then layout
 js/site.js          spore-print generator, mobile menu, publication filter
 images/             photos and favicon
 .nojekyll           tells GitHub Pages to serve files as-is
 ```
+
+Every page repeats the same header and footer. If you add or rename a page, update the `<nav>` in all six files.
 
 ## Preview locally
 
@@ -39,11 +46,10 @@ Check GitHub's current Pages documentation before changing DNS; the IPs above ar
 
 | To change | Edit |
 |---|---|
-| Name, statement, positions | `HERO` section of `index.html` |
-| Bio and portrait | `ABOUT` section |
-| Research programs | `RESEARCH` section, one `<article class="program">` each |
-| Papers | `PUBLICATIONS`: copy an `<li>`; add `class="first"` for first-author papers and update the counts at the top |
-| News and press | `NEWS` section; newest item first |
+| Name, statement, positions, bio | `index.html` |
+| Research programs | `research.html`, one `<article class="program">` each; update the short summaries on `index.html` too |
+| Papers | `publications.html`: copy an `<li>`; add `class="first"` for first-author papers and update the counts at the top |
+| News and press | `news.html`, newest first; copy the three newest items onto `index.html` |
 | Colours and fonts | `:root` in `css/style.css` |
 
 ## Photos

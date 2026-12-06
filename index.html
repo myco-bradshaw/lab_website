@@ -39,22 +39,20 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="#top">A. J. Bradshaw</a>
+    <a class="wordmark" href="index.html">Alexander J. Bradshaw</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#news">News</a>
-      <a href="#contact">Contact</a>
+    <nav id="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-
-<!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-text">
@@ -71,7 +69,7 @@
       </p>
     </div>
     <figure class="hero-print">
-      <svg id="spore-print" viewBox="-210 -210 420 420" role="img" aria-labelledby="print-title">
+      <svg class="spore-print" data-animate viewBox="-210 -210 420 420" role="img" aria-labelledby="print-title">
         <title id="print-title">A generated spore print: a dark purple-brown disk crossed by fine pale radial lines where the gills sat</title>
       </svg>
       <figcaption>A spore print, generated anew on each visit. <i>Psilocybe</i> drops its spores purple-brown.</figcaption>
@@ -79,12 +77,11 @@
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section class="section" id="about" aria-labelledby="about-h">
-  <div class="wrap section-grid">
-    <h2 id="about-h" class="section-label">About</h2>
-    <div class="section-body about">
-      <figure class="portrait">
+
+<section class="band band-about">
+  <div class="wrap home-about">
+    <h2 class="sr-only">About</h2>
+    <figure class="portrait">
         <img src="images/field-collecting.jpg" alt="Alex Bradshaw holding two freshly collected mushrooms in the field" width="184" height="203">
       </figure>
       <div class="prose">
@@ -92,186 +89,38 @@
         <p>I earned my PhD in 2022 at the University of Utah, working with Bryn Dentinger at the Natural History Museum of Utah. I'm now a postdoctoral researcher at Clark University with David Hibbett and Javier Tabima, and since fall 2026 I also teach psychedelic studies at The Ohio State University.</p>
         <p>My fieldwork has taken me to more than twelve countries, including Central and South America, Southeast Asia, Europe and New Zealand. Much of my work depends on partnerships with fungaria, culture collections and local mycologists, and I build those collaborations deliberately.</p>
       </div>
-    </div>
+    
   </div>
 </section>
 
-<!-- ============ RESEARCH ============ -->
-<section class="section" id="research" aria-labelledby="research-h">
-  <div class="wrap section-grid">
-    <h2 id="research-h" class="section-label">Research</h2>
-    <div class="section-body">
-      <p class="lede">Five connected lines of work. Each starts from specimens, wild or archived, and ends in a genome-scale answer.</p>
-
-      <article class="program">
-        <h3><i>Psilocybe</i> and the evolution of psychedelic mushrooms</h3>
-        <p>Where did psilocybin come from, and how did the world's most cultivated magic mushroom get here? I built the first genome-scale phylogeny of <i>Psilocybe</i> and traced the history of its psilocybin gene cluster. With colleagues in South Africa and Zimbabwe I described <i>P. ochraceocentrata</i>, the closest wild relative of <i>P. cubensis</i>. DNA testing of fungarium collections also showed that many <i>Psilocybe</i> specimens carry the wrong name.</p>
-        <p class="refs">Key papers: <a href="https://doi.org/10.1073/pnas.2311245121">PNAS 2024</a>, <a href="https://doi.org/10.1098/rspb.2025.2270">Proc. R. Soc. B 2026</a>, <a href="https://doi.org/10.1128/aem.01498-22">Appl. Environ. Microbiol. 2022</a></p>
-      </article>
-
-      <article class="program">
-        <h3>Museomics: genomes from fungarium specimens</h3>
-        <p>The world's fungaria hold type specimens and centuries of collections that were never meant to be sequenced. I develop methods to recover whole genomes from dried material, including work on the Kew Fungarium's historical collections and a genome-scale revision of the lorchels (false morels), some sequenced from specimens collected in 1960.</p>
-        <p class="refs">Key papers: <a href="https://doi.org/10.1111/nph.70472">New Phytologist 2026</a>, <a href="https://doi.org/10.1016/j.ympev.2025.108286">Mol. Phylogenet. Evol. 2025</a>, <a href="https://doi.org/10.1080/00275514.2024.2314963">Mycologia 2024</a></p>
-      </article>
-
-      <article class="program">
-        <h3>Fungal genomes, development and natural products</h3>
-        <p>At Clark I study the systematics, functional genetics and population structure of <i>Lentinus tigrinus</i> and its relatives as part of an NSF-funded project on how mushroom form develops. I also assemble reference genomes and map biosynthetic gene clusters in fungi such as the endangered agarikon, <i>Basidiobolus</i>, and the nematode-trapping genus <i>Hohenbuehelia</i>. I'm continuing work on <i>Cyttaria</i>, an obligate parasite of southern beech, and its coevolution with its host.</p>
-        <p class="refs">Key papers: <a href="https://doi.org/10.1093/g3journal/jkag237">G3 2026</a>, <a href="https://doi.org/10.1080/00275514.2026.2619989">Mycologia 2026</a>, <a href="https://doi.org/10.1016/j.ympev.2026.108771">Mol. Phylogenet. Evol. 2026</a></p>
-      </article>
-
-      <article class="program">
-        <h3>Fungi in hosts and habitats</h3>
-        <p>Fungi live inside other organisms more often than we notice. I use metabarcoding to characterise mycobiomes, from the gut of Fowler's toads moving into captivity to the feces of small mammals, which turn out to be a record of where cryptic fungi live. The same tools authenticate wild mushrooms sold as food.</p>
-        <p class="refs">Key papers: <a href="https://doi.org/10.1002/ece3.73430">Ecology and Evolution 2026</a>, <a href="https://doi.org/10.1002/edn3.281">Environmental DNA 2022</a>, <a href="https://doi.org/10.7717/peerj.11747">PeerJ 2021</a></p>
-      </article>
-
-      <article class="program">
-        <h3>Fungal materials</h3>
-        <p>With materials engineers I study how fungal tissues are built, from the melanised outer layer of <i>Armillaria</i> rhizomorphs to the way growth medium shapes hyphal networks, with an eye toward bio-inspired materials.</p>
-        <p class="refs">Key papers: <a href="https://doi.org/10.1016/j.jmbbm.2021.104934">J. Mech. Behav. Biomed. Mater. 2022</a>, <a href="https://doi.org/10.1016/j.jmrt.2023.05.013">J. Mater. Res. Technol. 2023</a></p>
-      </article>
-
-      <div class="gallery">
-        <figure><img src="images/fungarium-sampling.jpg" alt="Sampling a dried specimen at a fungarium bench" loading="lazy" width="174" height="234"><figcaption>Sampling a historical collection</figcaption></figure>
-        <figure><img src="images/psilocybe-in-grass.jpg" alt="Two mushrooms with pale caps growing in grass" loading="lazy" width="191" height="192"><figcaption>Fruiting bodies in the field</figcaption></figure>
-      </div>
-    </div>
+<section class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>Research</h2><a href="research.html">All research programs</a></div>
+    <ul class="glance">
+<li><a href="research.html#psilocybe"><span class="g-title"><i>Psilocybe</i> and psychedelic mushrooms</span><span class="g-desc">Where psilocybin came from, and the wild origins of <i>P. cubensis</i>.</span></a></li>
+<li><a href="research.html#museomics"><span class="g-title">Museomics</span><span class="g-desc">Whole genomes from dried fungarium specimens, some over a century old.</span></a></li>
+<li><a href="research.html#genomes"><span class="g-title">Genomes and natural products</span><span class="g-desc"><i>Lentinus</i> development, reference genomes and biosynthetic gene clusters.</span></a></li>
+<li><a href="research.html#hosts"><span class="g-title">Fungi in hosts and habitats</span><span class="g-desc">Mycobiomes of amphibians and mammals, and DNA authentication of food.</span></a></li>
+<li><a href="research.html#materials"><span class="g-title">Fungal materials</span><span class="g-desc">How melanised and hyphal tissues are built, toward bio-inspired materials.</span></a></li>
+    </ul>
   </div>
 </section>
 
-<!-- ============ PUBLICATIONS ============ -->
-<section class="section" id="publications" aria-labelledby="pubs-h">
-  <div class="wrap section-grid">
-    <h2 id="pubs-h" class="section-label">Publications</h2>
-    <div class="section-body">
-      <div class="pub-tools">
-        <p class="pub-count"><strong>19</strong> peer-reviewed papers, <strong>6</strong> as first author <span class="key" aria-hidden="true"></span>. <a href="https://scholar.google.com/citations?user=8fjP3nYAAAAJ&amp;hl=en">Full record on Google Scholar</a></p>
-        <div class="filter" role="group" aria-label="Filter publications">
-          <button type="button" aria-pressed="true" data-filter="all">All papers</button>
-          <button type="button" aria-pressed="false" data-filter="first">First author</button>
-        </div>
-      </div>
-
-      <div class="pub-year">
-        <h3>2026</h3>
-        <ol class="pubs">
-          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Sharp C, Van Der Merwe B, Tremble KS, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1098/rspb.2025.2270">Discovery of the closest free-living relative of the domesticated ‘magic mushroom’ <i>Psilocybe cubensis</i> in Africa.</a> <span class="venue"><i>Proceedings of the Royal Society B</i> 293(2066).</span></li>
-          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Poo S, Malter TE, Strasbaugh RM, Bodner B, Hincher MR, Devan-Song A, Tabima JF.</span> <a class="title" href="https://doi.org/10.1002/ece3.73430">Characterization of a core fungal community and captivity-induced gut “mycobiome” change in Fowler's toad (<i>Anaxyrus fowleri</i>).</a> <span class="venue"><i>Ecology and Evolution</i> 16(4): e73430.</span></li>
-          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Tabima JF, McCullough EL.</span> <a class="title" href="https://doi.org/10.1093/g3journal/jkag256">Draft genome assembly of the green-bronze dung beetle, <i>Onthophagus orpheus</i>.</a> <span class="venue"><i>G3: Genes, Genomes, Genetics</i> 16(11).</span></li>
-          <li><span class="authors">Prabhu PP, <b>Bradshaw AJ</b>, Consiglio G, Setti L, Thorn RG, Hibbett DS.</span> <a class="title" href="https://doi.org/10.1016/j.ympev.2026.108771">Global phylogeny and biogeography of the nematode-trapping mushroom genus <i>Hohenbuehelia</i>.</a> <span class="venue"><i>Molecular Phylogenetics and Evolution</i> 227: 108771.</span></li>
-          <li><span class="authors">Bennett PI, Bair ZJ, <b>Bradshaw AJ</b>, Stamets P.</span> <a class="title" href="https://doi.org/10.1093/g3journal/jkag237">Genomic characterization of the endangered medicinal polypore agarikon (<i>Laricifomes officinalis</i> syn. <i>Fomitopsis officinalis</i>).</a> <span class="venue"><i>G3: Genes, Genomes, Genetics</i> 16(11).</span></li>
-          <li><span class="authors">Carleton JP, <b>Bradshaw AJ</b>, Cleary LP, Hincher MR, Bushley K, Tabima JF.</span> <a class="title" href="https://doi.org/10.1080/00275514.2026.2619989">Unraveling the genomic and phylogenetic complexity of the under-studied microfungus <i>Basidiobolus</i>: insights from 19 newly sequenced genomes.</a> <span class="venue"><i>Mycologia</i> 118(3): 482–495.</span></li>
-          <li><span class="authors">Varga T, Woods R, Pitsillides F, et al. (incl. <b>Bradshaw AJ</b>).</span> <a class="title" href="https://doi.org/10.1111/nph.70472">Whole genome sequencing of historical specimens from the world's largest fungal collection yields high-quality assemblies.</a> <span class="venue"><i>New Phytologist</i> 251(2): 752–767.</span></li>
-        </ol>
-      </div>
-
-      <div class="pub-year">
-        <h3>2025</h3>
-        <ol class="pubs">
-          <li><span class="authors">Dirks AC, Methven AS, Miller AN, et al. (incl. <b>Bradshaw AJ</b>).</span> <a class="title" href="https://doi.org/10.1016/j.ympev.2025.108286">Phylogenomic insights into the taxonomy, ecology, and mating systems of the lorchel family Discinaceae (Pezizales, Ascomycota).</a> <span class="venue"><i>Molecular Phylogenetics and Evolution</i> 205: 108286.</span></li>
-        </ol>
-      </div>
-
-      <div class="pub-year">
-        <h3>2024</h3>
-        <ol class="pubs">
-          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Ramírez-Cruz V, Awan AR, Furci G, Guzmán-Dávalos L, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1073/pnas.2311245121">Phylogenomics of the psychoactive mushroom genus <i>Psilocybe</i> and evolution of the psilocybin biosynthetic gene cluster.</a> <span class="venue"><i>Proceedings of the National Academy of Sciences</i>.</span></li>
-          <li><span class="authors">Tremble K, Henkel T, <b>Bradshaw A</b>, Domnauer C, Brown LM, Thám LX, Furci G, Aime MC, Moncalvo J-M, Dentinger B.</span> <a class="title" href="https://doi.org/10.1080/00275514.2024.2314963">A revised phylogeny of Boletaceae using whole genome sequences.</a> <span class="venue"><i>Mycologia</i>.</span></li>
-          <li><span class="authors">Zalesky T, <b>Bradshaw AJ</b>, Bair ZJ, Meyer KW, Stamets P.</span> <a class="title" href="https://doi.org/10.1080/00275514.2024.2363135">Fungal cryopreservation across 61 genera: practical application and method evaluation.</a> <span class="venue"><i>Mycologia</i>.</span></li>
-        </ol>
-      </div>
-
-      <div class="pub-year">
-        <h3>2023</h3>
-        <ol class="pubs">
-          <li><span class="authors">Hotz EC, <b>Bradshaw AJ</b>, Elliott C, Carlson K, Dentinger BTM, Naleway SE.</span> <a class="title" href="https://doi.org/10.1016/j.jmrt.2023.05.013">Effect of agar concentration on structure and physiology of fungal hyphal systems.</a> <span class="venue"><i>Journal of Materials Research and Technology</i>.</span></li>
-        </ol>
-      </div>
-
-      <div class="pub-year">
-        <h3>2022</h3>
-        <ol class="pubs">
-          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Backman TA, Ramírez-Cruz V, Forrister DL, Winter JM, Guzmán-Dávalos L, Furci G, Stamets P, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1128/aem.01498-22">DNA authentication and chemical analysis of <i>Psilocybe</i> mushrooms reveal widespread misdeterminations in fungaria and inconsistencies in metabolites.</a> <span class="venue"><i>Applied and Environmental Microbiology</i>.</span></li>
-          <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Autumn KC, Rickart EA, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1002/edn3.281">On the origin of feces: fungal diversity, distribution, and conservation implications from feces of small mammals.</a> <span class="venue"><i>Environmental DNA</i>.</span></li>
-          <li><span class="authors">Porter DL, <b>Bradshaw AJ</b>, Nielsen RH, Newell P, Dentinger BTM, Naleway SE.</span> <a class="title" href="https://doi.org/10.1016/j.jmbbm.2021.104934">The melanized layer of <i>Armillaria ostoyae</i> rhizomorphs: its protective role and functions.</a> <span class="venue"><i>Journal of the Mechanical Behavior of Biomedical Materials</i>.</span></li>
-          <li><span class="authors">Castro-Jauregui O, Ramírez-Cruz V, <b>Bradshaw AJ</b>, Cortés-Pérez A, Guzmán-Dávalos L.</span> <a class="title" href="https://jardinharaveri.com/ediciones-publicadas/">The sacred mushrooms of the genus <i>Psilocybe</i> in Jalisco.</a> <span class="venue"><i>Haravéri Botanical Garden Quarterly Bulletin</i>.</span></li>
-        </ol>
-      </div>
-
-      <div class="pub-year">
-        <h3>2021</h3>
-        <ol class="pubs">
-          <li><span class="authors">Cutler WD II, <b>Bradshaw AJ</b>, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.7717/peerj.11747">What's for dinner this time?: DNA authentication of “wild mushrooms” in food products in the USA.</a> <span class="venue"><i>PeerJ</i>.</span></li>
-          <li><span class="authors">Hendriksen JJ, Lee HJ, <b>Bradshaw AJ</b>, Namba K, Chevance FFV, Minamino T, Hughes KT.</span> <a class="title" href="https://doi.org/10.1128/mBio.02392-21">Genetic analysis of the <i>Salmonella</i> FliE protein that forms the base of the flagellar axial structure.</a> <span class="venue"><i>mBio</i>.</span></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TEACHING & MENTORING ============ -->
-<section class="section" id="teaching" aria-labelledby="teach-h">
-  <div class="wrap section-grid">
-    <h2 id="teach-h" class="section-label">Teaching and mentoring</h2>
-    <div class="section-body prose">
-      <p>Since fall 2026 I've been a lecturer in psychedelic studies at The Ohio State University.</p>
-      <p>I've mentored about fifteen students in field collecting, molecular lab work and bioinformatics. Most of my analyses run as open, reproducible <a href="https://github.com/myco-bradshaw">Nextflow pipelines on GitHub</a>, which double as teaching material.</p>
-      <div class="callout">
-        <h3>Working with me</h3>
-        <p>I'm interested in hearing from students and collaborators working on fungal diversity, genomics or natural products. Send a short note about what you'd like to work on and a CV.</p>
-        <a class="btn btn-solid" href="mailto:abradshaw@clarku.edu?subject=Working%20together">Get in touch</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ NEWS ============ -->
-<section class="section" id="news" aria-labelledby="news-h">
-  <div class="wrap section-grid">
-    <h2 id="news-h" class="section-label">News</h2>
-    <div class="section-body">
-      <ol class="news">
-        <li><time datetime="2026-11">Nov 2026</time><p>Two reference genomes out in <i>G3</i>: the dung beetle <a href="https://doi.org/10.1093/g3journal/jkag256"><i>Onthophagus orpheus</i></a> and the endangered polypore <a href="https://doi.org/10.1093/g3journal/jkag237">agarikon</a>. A global phylogeny of the nematode-trapping <a href="https://doi.org/10.1016/j.ympev.2026.108771"><i>Hohenbuehelia</i></a> followed in <i>MPE</i>.</p></li>
-        <li><time datetime="2026-08">Fall 2026</time><p>Started teaching psychedelic studies at The Ohio State University.</p></li>
-        <li><time datetime="2026-04">Apr 2026</time><p>Our study of how captivity reshapes the gut mycobiome of Fowler's toads is <a href="https://doi.org/10.1002/ece3.73430">out in <i>Ecology and Evolution</i></a>.</p></li>
-        <li><time datetime="2026-03">Mar 2026</time><p>We described <i>Psilocybe ochraceocentrata</i>, the closest wild relative of <i>P. cubensis</i>, <a href="https://doi.org/10.1098/rspb.2025.2270">in <i>Proceedings B</i></a>. Coverage in <a href="https://www.scientificamerican.com/article/where-did-magic-mushrooms-come-from-scientists-just-got-closer-to-an-answer/">Scientific American</a> and <a href="https://www.discovermagazine.com/meet-the-newly-discovered-cousin-of-the-world-s-most-popular-magic-mushroom-48802">Discover</a>.</p></li>
-        <li><time datetime="2024-07">Jul 2024</time><p>Collecting <i>Lentinus tigrinus</i> across Illinois with the Hibbett lab. <a href="https://hibbettlablog.wordpress.com/2024/07/19/illinois-expedition-2024/">Read the trip report</a>.</p></li>
+<section class="band band-alt">
+  <div class="wrap two-col">
+    <div>
+      <div class="band-head"><h2>Recent news</h2><a href="news.html">All news</a></div>
+      <ol class="news news-compact">
+        <li><time datetime="2026-11">Nov 2026</time><p>Two reference genomes out in <i>G3</i>: the dung beetle <a href="https://doi.org/10.1093/g3journal/jkag256"><i>Onthophagus orpheus</i></a> and the endangered polypore <a href="https://doi.org/10.1093/g3journal/jkag237">agarikon</a>. A global phylogeny of the nematode-trapping <a href="https://doi.org/10.1016/j.ympev.2026.108771"><i>Hohenbuehelia</i></a> followed in <i>MPE</i>.</p></li><li><time datetime="2026-08">Fall 2026</time><p>Started teaching psychedelic studies at The Ohio State University.</p></li><li><time datetime="2026-04">Apr 2026</time><p>Our study of how captivity reshapes the gut mycobiome of Fowler's toads is <a href="https://doi.org/10.1002/ece3.73430">out in <i>Ecology and Evolution</i></a>.</p></li>
       </ol>
-      <div class="press">
-        <h3>In the press</h3>
-        <ul>
-          <li><a href="https://www.scientificamerican.com/article/where-did-magic-mushrooms-come-from-scientists-just-got-closer-to-an-answer/">Scientific American</a></li>
-          <li><a href="https://www.discovermagazine.com/meet-the-newly-discovered-cousin-of-the-world-s-most-popular-magic-mushroom-48802">Discover</a></li>
-          <li><a href="https://www.clarku.edu/news/2025/04/01/discovering-a-magic-mushroom-was-no-trick/">Clark University News</a></li>
-          <li><a href="https://www.su.ac.za/en/node/24338">Stellenbosch University</a></li>
-          <li><a href="https://allafrica.com/stories/202604100004.html">AllAfrica</a></li>
-          <li>VICE</li>
-          <li>ABC Australia</li>
-          <li>RNZ</li>
-        </ul>
-      </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="section contact" id="contact" aria-labelledby="contact-h">
-  <div class="wrap section-grid">
-    <h2 id="contact-h" class="section-label">Contact</h2>
-    <div class="section-body contact-grid">
-      <div>
-        <p class="contact-email"><a href="mailto:abradshaw@clarku.edu">abradshaw@clarku.edu</a></p>
-        <address>Lasry Center for Bioscience<br>Clark University<br>15 Maywood Street<br>Worcester, MA 01610</address>
-      </div>
-      <ul class="profiles">
-        <li><a href="https://drive.google.com/file/d/1otC4iLS6phLHID21BkZAHzJE_mxTaIuB/view?usp=drive_link">Curriculum vitae</a></li>
-        <li><a href="https://scholar.google.com/citations?user=8fjP3nYAAAAJ&amp;hl=en">Google Scholar</a></li>
-        <li><a href="https://github.com/myco-bradshaw">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/alexander-bradshaw-mycology/">LinkedIn</a></li>
-        <li><a href="https://www.researchgate.net/profile/Alexander-Bradshaw-3">ResearchGate</a></li>
-      </ul>
+    <div>
+      <div class="band-head"><h2>Selected papers</h2><a href="publications.html">All publications</a></div>
+      <ol class="pubs pubs-compact">
+        <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Ramírez-Cruz V, Awan AR, Furci G, Guzmán-Dávalos L, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1073/pnas.2311245121">Phylogenomics of the psychoactive mushroom genus <i>Psilocybe</i> and evolution of the psilocybin biosynthetic gene cluster.</a> <span class="venue"><i>Proceedings of the National Academy of Sciences</i>.</span></li>
+        <li class="first"><span class="authors"><b>Bradshaw AJ</b>, Sharp C, Van Der Merwe B, Tremble KS, Dentinger BTM.</span> <a class="title" href="https://doi.org/10.1098/rspb.2025.2270">Discovery of the closest free-living relative of the domesticated ‘magic mushroom’ <i>Psilocybe cubensis</i> in Africa.</a> <span class="venue"><i>Proceedings of the Royal Society B</i> 293(2066).</span></li>
+        <li><span class="authors">Varga T, Woods R, Pitsillides F, et al. (incl. <b>Bradshaw AJ</b>).</span> <a class="title" href="https://doi.org/10.1111/nph.70472">Whole genome sequencing of historical specimens from the world's largest fungal collection yields high-quality assemblies.</a> <span class="venue"><i>New Phytologist</i> 251(2): 752–767.</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -279,8 +128,9 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap footer-inner">
     <p>© <span id="year">2026</span> Alexander J. Bradshaw</p>
+    <p class="footer-links"><a href="mailto:abradshaw@clarku.edu">abradshaw@clarku.edu</a> <a href="https://scholar.google.com/citations?user=8fjP3nYAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://github.com/myco-bradshaw">GitHub</a></p>
   </div>
 </footer>
 
